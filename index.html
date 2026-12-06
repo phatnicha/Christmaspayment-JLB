@@ -22,23 +22,29 @@
 
         /* แอนิเมชันแผ่นเสียงหมุน */
         @keyframes spinVinyl {
-            from {
+            0% {
                 transform: rotate(0deg);
             }
-            to {
+            100% {
                 transform: rotate(360deg);
             }
         }
         .vinyl-disc {
-            animation: spinVinyl 4.5s linear infinite;
+            animation-name: spinVinyl;
+            animation-duration: 4.5s;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
             animation-play-state: paused;
-            background: repeating-radial-gradient(
-                circle at center,
-                #2a181b 0px,
-                #2a181b 2px,
-                #6B3D43 3px,
-                #2a181b 4px
-            );
+            background:
+                radial-gradient(circle at center, transparent 0 10px, rgba(255, 214, 75, 0.25) 10px 11px, transparent 11px 16px, rgba(255, 214, 75, 0.2) 16px 17px, transparent 17px),
+                repeating-radial-gradient(
+                    circle at center,
+                    #2a181b 0px,
+                    #2a181b 2px,
+                    #6B3D43 3px,
+                    #2a181b 4px
+                );
+            will-change: transform;
         }
         .vinyl-disc.is-playing {
             animation-play-state: running;
@@ -122,7 +128,7 @@
                     </div>
                 </div>
                 <div class="min-w-0">
-                    <div class="text-[11px] text-brown-400 font-medium">Jellybearhomie Vinyl</div>
+                    <div class="text-[11px] text-brown-400 font-medium">Jellybearhomie</div>
                     <div id="musicStatus" class="text-[13px] font-bold text-brown-500 truncate">หยุดเล่นเพลง (กดเปิดได้เลย)</div>
                 </div>
             </div>
@@ -285,7 +291,7 @@
                         </button>
                     </div>
                     <div class="text-center text-[11px] text-pink-400 font-medium">
-                        * เฉพาะคนโอน wallet บวกเพิ่มจากยอด 5 บาทนะคะ *
+* เฉพาะคนโอน wallet บวกเพิ่มจากยอด 5 บาทนะคะ *
                     </div>
                 </div>
 
@@ -365,10 +371,12 @@
 
             if (isPlaying) {
                 disc.classList.add('is-playing');
+                disc.style.animationPlayState = 'running';
                 playBtn.innerHTML = '❚❚ ปิดเพลง';
                 status.innerText = isMuted ? 'กำลังหมุนอยู่ (ปิดเสียง)' : 'กำลังเล่นเพลง...';
             } else {
                 disc.classList.remove('is-playing');
+                disc.style.animationPlayState = 'paused';
                 playBtn.innerHTML = '▶ เปิดเพลง';
                 status.innerText = 'หยุดเล่นเพลง (กดเปิดได้เลย)';
             }
