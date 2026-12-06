@@ -19,6 +19,30 @@
         .bounce-hover:hover {
             transform: translateY(-2px);
         }
+
+        /* แอนิเมชันแผ่นเสียงหมุน */
+        @keyframes spinVinyl {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .vinyl-disc {
+            animation: spinVinyl 4.5s linear infinite;
+            animation-play-state: paused;
+            background: repeating-radial-gradient(
+                circle at center,
+                #2a181b 0px,
+                #2a181b 2px,
+                #6B3D43 3px,
+                #2a181b 4px
+            );
+        }
+        .vinyl-disc.is-playing {
+            animation-play-state: running;
+        }
     </style>
     
     <script>
@@ -89,6 +113,29 @@
         <svg class="absolute bottom-20 -right-2 w-5 h-5 text-brandYellow-300 -rotate-12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
         <svg class="absolute -bottom-4 left-6 w-5 h-5 text-pink-400 -rotate-6 animate-pulse" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
 
+        <!-- แผ่นเสียงหมุนได้ & ปุ่มเปิดปิดเพลง -->
+        <div class="bg-white rounded-[20px] p-3 mb-5 border-2 border-brandYellow-300 shadow-sm flex items-center justify-between gap-3 relative z-10">
+            <div class="flex items-center gap-3 min-w-0">
+                <div id="vinylDisc" class="vinyl-disc w-12 h-12 rounded-full flex items-center justify-center border-2 border-brandYellow-300 shadow-inner flex-shrink-0">
+                    <div class="w-4 h-4 rounded-full bg-pink-400 border border-white flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+                    </div>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-[11px] text-brown-400 font-medium">Jellybearhomie Vinyl</div>
+                    <div id="musicStatus" class="text-[13px] font-bold text-brown-500 truncate">หยุดเล่นเพลง (กดเปิดได้เลย)</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button id="togglePlayBtn" type="button" onclick="toggleMusicPlay()" class="bounce-hover bg-pink-400 hover:bg-pink-300 text-white text-[12px] font-semibold px-3.5 py-2 rounded-full transition-colors border border-pink-200 whitespace-nowrap">
+                    ▶ เปิดเพลง
+                </button>
+                <button id="toggleMuteBtn" type="button" onclick="toggleMusicMute()" aria-label="เปิดหรือปิดเสียง" class="bounce-hover bg-brandYellow-100 hover:bg-brandYellow-300 text-brown-500 text-[12px] font-semibold px-2.5 py-2 rounded-full transition-colors border border-brandYellow-300 whitespace-nowrap">
+                    🔊
+                </button>
+            </div>
+        </div>
+
         <!-- Card 1: รูปภาพ -->
         <div class="bg-white p-2 rounded-[24px] border-2 border-dashed border-pink-400 shadow-sm relative z-10 mb-6">
             
@@ -115,7 +162,7 @@
             </div>
 
             <!-- ใส่รูปภาพจากไฟล์ที่อัปโหลด -->
-            <img src="ไม่มีชื่อ 12_20261201172851.jpeg" alt="บัญชี Jellybearhomie" class="w-full h-auto object-cover rounded-[16px]" onerror="this.src='https://placehold.co/600x600/fef9e7/D94732?text=Jellybearhomie+Payment'">
+            <img src="ไม่มีชื่อ 12_20261201172851.jpg" alt="บัญชี Jellybearhomie" class="w-full h-auto object-cover rounded-[16px]" onerror="this.src='https://placehold.co/600x600/fef9e7/D94732?text=Jellybearhomie+Payment'">
         </div>
 
         <!-- Card 2: ข้อความและปุ่มคัดลอก -->
@@ -139,11 +186,27 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
                         </svg>
                         <div class="leading-relaxed space-y-1">
-                            <div>• <span class="font-semibold text-pink-400">โน๊ตสลิปทุกครั้งนะคะ</span> โอนให้จลบ line <span class="font-semibold text-brandGreen-500">@582llrkz</span></div>
                             <div>• เฉพาะคนโอน wallet <span class="font-semibold text-pink-400">บวกเพิ่มจากยอด 5 บาทนะคะ</span></div>
                             <div>• โอนผิด โอนใหม่ ไม่โอนคืนนะคะ (สามารถทบยอดเงินไว้หักในการสั่งซื้อครั้งถัดไปได้)</div>
                             <div>• โอนแล้วรบกวน <span class="font-semibold text-brown-500">แปะสลิปทุกครั้ง</span> ด้วยน้า <span class="text-pink-400 font-medium">ยกเลิกไม่คืนเงินทุกกรณีนะคะ</span></div>
                         </div>
+                    </div>
+
+                    <!-- ช่องแยก: โน๊ตสลิป & คัดลอก LINE -->
+                    <div class="bg-white rounded-[16px] p-3 flex items-center justify-between gap-2 border border-brandGreen-100 shadow-sm text-left">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 bg-brandGreen-50 rounded-full flex items-center justify-center text-brandGreen-500 font-bold text-sm border border-brandGreen-100 flex-shrink-0">
+                                ✎
+                            </div>
+                            <div class="text-[12.5px] leading-snug text-brown-500">
+                                <div class="font-semibold text-pink-400">โน๊ตสลิปทุกครั้งนะคะ</div>
+                                <div>โอนให้จลบ line <span class="font-bold text-brandGreen-500">@582llrkz</span></div>
+                            </div>
+                        </div>
+                        <button onclick="copyText('@582llrkz', this)" class="bounce-hover bg-brandYellow-100 hover:bg-brandYellow-300 text-brown-500 text-[12px] font-semibold px-3.5 py-2 rounded-full transition-colors flex items-center gap-1 border border-brandYellow-300 whitespace-nowrap flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                            คัดลอก
+                        </button>
                     </div>
                 </div>
 
@@ -234,7 +297,7 @@
                             Instagram
                         </a>
                         <a href="https://lin.ee/U1qCVZX" target="_blank" rel="noopener noreferrer" class="bounce-hover bg-brandGreen-50 hover:bg-brandGreen-500 text-brandGreen-500 hover:text-white text-[12px] font-medium px-3.5 py-1.5 rounded-full border border-brandGreen-100 transition-colors">
-                            Line (@582llrkz)
+                            Line
                         </a>
                         <a href="https://www.facebook.com/share/1F5QHY784R/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="bounce-hover bg-brandYellow-100 hover:bg-brandYellow-300 text-brown-500 text-[12px] font-medium px-3.5 py-1.5 rounded-full border border-brandYellow-300 transition-colors">
                             Facebook
@@ -253,6 +316,95 @@
     </div>
 
     <script>
+        // ใส่ลิงก์ไฟล์เพลง (.mp3) ของคุณที่นี่ หากปล่อยว่างไว้ระบบจะเล่นเสียงโน้ตเบาๆ สำรองให้ครับ
+        const AUDIO_SRC = "";
+
+        let isPlaying = false;
+        let isMuted = false;
+        let audioElement = null;
+        let audioCtx = null;
+        let chimeInterval = null;
+
+        if (AUDIO_SRC) {
+            audioElement = new Audio(AUDIO_SRC);
+            audioElement.loop = true;
+        }
+
+        function playSoftChime() {
+            if (isMuted) return;
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            if (!audioCtx) {
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const notes = [523.25, 659.25, 783.99, 659.25];
+            const now = audioCtx.currentTime;
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.22);
+                gain.gain.exponentialRampToValueAtTime(0.03, now + idx * 0.22 + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.22 + 0.2);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + idx * 0.22);
+                osc.stop(now + idx * 0.22 + 0.22);
+            });
+        }
+
+        function updateMusicUI() {
+            const disc = document.getElementById('vinylDisc');
+            const status = document.getElementById('musicStatus');
+            const playBtn = document.getElementById('togglePlayBtn');
+            const muteBtn = document.getElementById('toggleMuteBtn');
+
+            if (isPlaying) {
+                disc.classList.add('is-playing');
+                playBtn.innerHTML = '❚❚ ปิดเพลง';
+                status.innerText = isMuted ? 'กำลังหมุนอยู่ (ปิดเสียง)' : 'กำลังเล่นเพลง...';
+            } else {
+                disc.classList.remove('is-playing');
+                playBtn.innerHTML = '▶ เปิดเพลง';
+                status.innerText = 'หยุดเล่นเพลง (กดเปิดได้เลย)';
+            }
+            muteBtn.innerText = isMuted ? '🔇' : '🔊';
+        }
+
+        function toggleMusicPlay() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                if (audioElement) {
+                    audioElement.muted = isMuted;
+                    audioElement.play().catch(() => {});
+                } else {
+                    playSoftChime();
+                    chimeInterval = setInterval(playSoftChime, 1800);
+                }
+            } else {
+                if (audioElement) {
+                    audioElement.pause();
+                }
+                if (chimeInterval) {
+                    clearInterval(chimeInterval);
+                    chimeInterval = null;
+                }
+            }
+            updateMusicUI();
+        }
+
+        function toggleMusicMute() {
+            isMuted = !isMuted;
+            if (audioElement) {
+                audioElement.muted = isMuted;
+            }
+            updateMusicUI();
+        }
+
         function copyText(text, buttonElement) {
             // สร้าง textarea ซ่อนไว้เพื่อคัดลอกข้อความ (รองรับ iframe และ mobile)
             const textArea = document.createElement("textarea");
